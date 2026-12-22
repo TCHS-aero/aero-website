@@ -41,4 +41,25 @@ const news = defineCollection({
     }),
 });
 
-export const collections = { news };
+const journeys = defineCollection({
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      excerpt: z.string(),
+      cover: image(),
+      draft: z.boolean().default(false),
+      tdr: z.string().url().optional(),
+      phases: z.array(
+        z.object({
+          title: z.string(),
+          images: z.array(image()).default([]),
+          photosComingSoon: z.boolean().default(false),
+          video: z.string().optional(),
+          alt: z.string().default(''),
+          body: z.array(z.string()),
+        }),
+      ),
+    }),
+});
+
+export const collections = { news, journeys };

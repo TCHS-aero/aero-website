@@ -1,0 +1,387 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/Global/PageHero.astro';
+
+export async function getStaticPaths() {
+  const journeys = await getCollection('journeys', ({ data }) => !data.draft);
+
+  return journeys.map((journey) => ({
+    params: { slug: journey.id },
+    props: { journey },
+  }));
+}
+
+const { journey } = Astro.props;
+const { title, cover, phases, tdr } = journey.data;
+---
+
+<BaseLayout
+  title={`${title} — TCHS Aero`}
+  description={`How TCHS Aero built and tested its aircraft during the ${title}.`}
+  image={cover}
+>
+  <PageHero src={cover} label="TCHS Aero" heading="Our Journey" />
+
+  <section class="jrn-intro">
+    <div class="container">
+      <div class="jrn-intro__inner reveal">
+        <span class="section-label">{title}</span>
+        <h2>
+          Design It. Build It.<br />
+          <em>Build It Better.</em>
+        </h2>
+        <span class="accent-line"></span>
+        <p class="body-text">
+          Every aircraft we fly is student-led: designed, built, and flown by
+          the team. Every part of the drone reflects the students’ hard work.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="jrn-phases">
+    <div class="container">
+      {phases.map((phase, i) => {
+        const hasImage = phase.images.length > 0;
+        const showPlaceholder = phase.photosComingSoon;
+        const hasVideo = Boolean(phase.video);
+      
+        const imageCount = phase.images.length;
+      
+        return (
+          <article
+            class:list={[
+              'jrn-phase',
+              'reveal',
+              i % 2 !== 0 && 'jrn-phase--flip',
+              !hasImage && !showPlaceholder && !hasVideo && 'jrn-phase--text-only',
+            ]}
+          >
+              {(hasImage || showPlaceholder || hasVideo) && (
+              <div class:list={['jrn-phase__media', `jrn-phase__media--${imageCount}`]}>
+                {hasImage ? (
+                  phase.images.map((img, idx) => (
+                    <Picture
+                      src={img}
+                      widths={[600, 900]}
+                      formats={['webp', 'png']}
+                      sizes="(max-width: 56rem) 100vw, 45vw"
+                      alt={`${phase.alt}${imageCount > 1 ? ` ${idx + 1}` : ''}`}
+                      class="jrn-phase__img"
+                    />
+                  ))
+                ) : showPlaceholder ? (
+                  <div class="jrn-phase__placeholder" aria-label={phase.alt}>
+                    <span>Photo coming soon</span>
+                  </div>
+                ) : null}     
+
+                {hasVideo && (
+                  <video
+                    class="jrn-phase__video"
+                    src={phase.video}
+                    controls
+                    muted
+                    playsinline
+                    preload="metadata"
+                  />
+                )}
+              </div>
+            )}
+      
+            <div class="jrn-phase__body">
+              <h3>{phase.title}</h3>
+              <span class="accent-line"></span>
+              {phase.body.map((para) => (
+                <p class="body-text">{para}</p>
+              ))}
+            </div>
+          </article>
+        );
+      })}
+
+      {tdr && (
+        <div class="jrn-tdr reveal">
+          <p class="body-text">
+            Want to see more of the design process?
+            <span class="wrap-together">
+              <a href={tdr} target="_blank" rel="noopener noreferrer">
+                Read our TDR
+              </a>.
+            </span>
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="jrn-back">
+    <div class="container">
+      <a href="/our-journey" class="back-link reveal reveal--delay-2">
+        <span aria-hidden="true">←</span> Back to Our Journeys
+      </a>
+    </div>
+  </section>
+
+  <section class="jrn-cta bg-cream">
+    <div class="container jrn-cta__inner">
+      <h2 class="reveal">Want to Support the Build?</h2>
+      <p class="reveal reveal--delay-1">
+        Our sponsors make it possible to buy the materials, tools, and
+        components that turn sketches into flying aircraft.
+      </p>
+      <div class="jrn-cta__actions reveal reveal--delay-2">
+        <a href="/contact" class="btn btn--white">Get in Touch</a>
+        <a href="/sponsor" class="btn btn--primary">Sponsor the Team</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jrn-intro {
+    padding: var(--space-20) 0 var(--space-8);
+    text-align: center;
+  }
+  .jrn-intro__inner {
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+  .jrn-intro__inner .accent-line {
+    margin: var(--space-5) auto;
+  }
+
+  .jrn-phases {
+    padding-bottom: var(--space-20);
+  }
+  .jrn-phase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    align-items: center;
+    padding: var(--space-16) 0;
+    border-bottom: 1px solid var(--color-cream-dark);
+  }
+  .jrn-phase:last-child {
+    border-bottom: none;
+  }
+
+  :global(.page-hero__img) {
+    object-position: center 55%;
+  }
+
+  .jrn-phase--flip .jrn-phase__media {
+    order: 2;
+  }
+  .jrn-phase--flip .jrn-phase__body {
+    order: 1;
+  }
+
+  .jrn-phase__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .jrn-phase__media--1 {
+    display: block;
+  }
+  .jrn-phase__media--2,
+  .jrn-phase__media--3,
+  .jrn-phase__media--4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .jrn-phase__media--3 .jrn-phase__img:last-child {
+    grid-column: 1 / -1;
+  }
+  .jrn-phase__media--4 .jrn-phase__img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .jrn-phase__media--5,
+  .jrn-phase__media--6 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+  .jrn-phase__media--5 .jrn-phase__img,
+  .jrn-phase__media--6 .jrn-phase__img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    width: 100%;
+  }
+  .jrn-phase__media--5 .jrn-phase__img:nth-child(4) {
+    grid-column: 1 / span 2;
+  }
+  .jrn-phase__media--5 .jrn-phase__img:nth-child(5) {
+    grid-column: 3;
+  }
+
+  .jrn-phase__video {
+    display: block;
+    width: 100%;
+    margin-top: 0.75rem;
+    border-radius: 8px;
+  }
+
+  .jrn-phase__placeholder {
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    background: var(--color-cream);
+    border: 2px dashed var(--color-cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .jrn-phase__placeholder span {
+    color: var(--color-gray);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.05em;
+  }
+
+  .jrn-phase__body h3 {
+    margin: 0.3rem 0 0;
+    color: var(--color-charcoal);
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    line-height: 1.15;
+  }
+  .jrn-phase__body .accent-line {
+    margin: var(--space-5) 0;
+  }
+  .jrn-phase__body .body-text + .body-text {
+    margin-top: var(--space-4);
+  }
+
+  .jrn-phase--text-only .jrn-phase__body {
+    grid-column: 1 / -1;
+    width: 70%;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .jrn-phase--text-only .jrn-phase__body .accent-line {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .jrn-cta {
+    padding: var(--space-20) 0;
+  }
+  .jrn-cta__inner {
+    max-width: 42rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .jrn-cta__inner h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+  }
+  .jrn-cta__inner p {
+    margin: var(--space-4) 0 var(--space-8);
+  }
+  .jrn-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+
+  .jrn-tdr {
+    margin-top: var(--space-6);
+    padding: var(--space-4);
+    border-radius: 8px;
+    background: var(--color-cream);
+    text-align: center;
+  }
+  .jrn-tdr p {
+    margin: 0;
+  }
+  .jrn-tdr a {
+    color: var(--color-charcoal);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+  .jrn-tdr .wrap-together {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  a[target='_blank']::after {
+    content: '↗';
+    font-size: 0.8em;
+    vertical-align: super;
+  }
+
+  @media (max-width: 48rem) {
+    .jrn-phase {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+      padding: var(--space-12) 0;
+    }
+    .jrn-phase--flip .jrn-phase__media,
+    .jrn-phase--flip .jrn-phase__body {
+      order: 0;
+    }
+    .jrn-phase__media--2,
+    .jrn-phase__media--3 {
+      grid-template-columns: 1fr;
+    }
+    .jrn-phase__media--3 .jrn-phase__img:last-child {
+      grid-column: 1;
+    }
+    .jrn-phase__media--5,
+    .jrn-phase__media--6 {
+      grid-template-columns: 1fr 1fr;
+    }
+    .jrn-phase__media--5 .jrn-phase__img:nth-child(4),
+    .jrn-phase__media--5 .jrn-phase__img:nth-child(5) {
+      grid-column: auto;
+    }
+
+    .jrn-phase--text-only .jrn-phase__body {
+      width: 100%;
+      text-align: left;
+    }
+    .jrn-phase--text-only .jrn-phase__body .accent-line {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jrn-phase {
+      transition: none;
+    }
+  }
+
+  .jrn-back {
+    padding-top: var(--space-0);
+    padding-bottom: var(--space-12);
+  }
+
+  .back-link {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-red);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    transition: gap var(--duration-base) ease;
+  }
+  
+  .back-link:hover {
+    gap: var(--space-2);
+  }
+
+</style>
+
