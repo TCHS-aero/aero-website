@@ -5,6 +5,8 @@ import PageHero    from '../components/Global/PageHero.astro';
 import { JOURNEY } from '../content/journey';
 
 import heroImg from '../assets/uploads/our-journey/drone.JPG';
+
+const tdr = JOURNEY.find(phase => phase.TDR)?.TDR;
 ---
 
 <BaseLayout
@@ -46,6 +48,7 @@ import heroImg from '../assets/uploads/our-journey/drone.JPG';
         const imageCount = hasImage
           ? Array.isArray(phase.image) ? phase.image.length : 1
           : 0;
+
       
         return (
           <article
@@ -110,15 +113,16 @@ import heroImg from '../assets/uploads/our-journey/drone.JPG';
       })}
 
       <!-- TDR -->
-      <div class="jrn-tdr">
-        <p class="body-text">                                                                                
-          Want to see more of the design process?
-          <a href="https://drive.google.com/file/d/1ahb9fLzHACZlcKnuxrZnAGDCPdWZIBH-/view?usp=sharing" target="_blank">
-            Read our TDR
-          </a>.
-        </p>
-      </div>
-
+      {tdr && (
+        <div class="jrn-tdr">
+          <p class="body-text">
+            Want to see more of the design process?
+            <a href={tdr} target="_blank" rel="noopener noreferrer">
+              Read our TDR
+            </a>.
+          </p>
+        </div>
+      )}
     </div>
   </section>
 

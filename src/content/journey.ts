@@ -1,3 +1,6 @@
+// for u guys who are looking at this file, i've added a TDR optional thing for the TDR link at the bottom of the page
+// it can be put anywhere and renderes the same, but the link of the first provided TDR parameter will be the one that renders
+
 import design1 from '../assets/uploads/our-journey/drone mechanism.png';
 import design2 from '../assets/uploads/our-journey/3d modle drone.png';
 import design3 from '../assets/uploads/our-journey/designing.jpg';
@@ -26,6 +29,7 @@ export interface journeyPhase {
   video?: string | null;
   alt:     string;
   body:    string[];
+  TDR?: string;
 }
 
 export const JOURNEY: journeyPhase[] = [
@@ -72,6 +76,7 @@ export const JOURNEY: journeyPhase[] = [
     image: '',
     video: '',
     alt:   '',
+    TDR: "https://drive.google.com/file/d/1ahb9fLzHACZlcKnuxrZnAGDCPdWZIBH-/view?usp=sharing",
     body: [
       'As the season approached its end, the team ran into several faults after registration.',
       'The drone crashed, and despite their fixes, the team grew unsure about whether they were ready to compete. Grounded in uncertainty, they decided to withdraw from the competition altogether and focus on their plans for the next build cycle.',
