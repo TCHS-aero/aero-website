@@ -129,6 +129,13 @@ const year = new Date().getFullYear();
     .footer-brand { grid-column: 1; }
   }
 
+  .site-footer li a:hover,
+  .site-footer li a:focus-visible,
+  .site-footer p a:hover,
+  .site-footer p a:focus-visible {
+    text-decoration-color: var(--color-white);
+  }
+
   /* Brand */
   .footer-logo {
     display: inline-flex;
@@ -226,6 +233,11 @@ const year = new Date().getFullYear();
     transition: color var(--duration-fast) ease;
   }
   .footer-nav-group__link:hover { color: var(--color-white); }
+  
+  /* visited links stay the same underline color */
+  .footer-nav-group__link:visited {
+    color: rgba(255, 255, 255, 0.72);
+  }
 
   /* Copyright bar */
   .footer-bar {

@@ -413,6 +413,13 @@ const currentPath = Astro.url.pathname;
   .desktop-nav__link--active::after {
     width: 86%;
   }
+
+  /* remove the li a underline because we already draw our own */
+  .desktop-nav__link,
+  .mobile-nav__link {
+    text-decoration: none;
+  }
+
 </style>
 
 <script>

@@ -2,19 +2,19 @@
 :root {
   --color-red: #650207;
   --color-red-dark: #4a0105;
-  --color-cream: #F2EDE3;
-  --color-cream-dark: #E8E0D0;
-  --color-cream-light: #FAF7F2;
+  --color-cream: #f2ede3;
+  --color-cream-dark: #e8e0d0;
+  --color-cream-light: #faf7f2;
   --color-white: #ffffff;
-  --color-charcoal: #1C1C1C;
-  --color-gray: #6B6B6B;
-  --color-gray-light: #C4B9A8;
-  --color-link: #2E5E8E;
-  --color-link-visited: #5B3A87;
-  --color-link-hover: #1D3F61;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'DM Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --color-charcoal: #1c1c1c;
+  --color-gray: #6b6b6b;
+  --color-gray-light: #c4b9a8;
+  --color-link: #2e5e8e;
+  --color-link-visited: #5b3a87;
+  --color-link-hover: #1d3f61;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
   --text-xs: 0.6875rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -80,11 +80,15 @@ video {
   height: auto;
 }
 
-input, button, textarea, select {
+input,
+button,
+textarea,
+select {
   font: inherit;
 }
 
-ul, ol {
+ul,
+ol {
   list-style: none;
 }
 
@@ -103,7 +107,12 @@ a {
   color: var(--color-white);
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-serif);
   font-weight: 300;
   line-height: 1.1;
@@ -158,7 +167,9 @@ li a,
   text-decoration: underline;
   text-decoration-color: rgba(46, 94, 142, 0.35);
   text-underline-offset: 0.2em;
-  transition: color var(--duration-base) ease, text-decoration-color var(--duration-base) ease;
+  transition:
+    color var(--duration-base) ease,
+    text-decoration-color var(--duration-base) ease;
 }
 p a:visited,
 li a:visited,
@@ -166,7 +177,8 @@ li a:visited,
   color: var(--color-link-visited);
   text-decoration-color: rgba(91, 58, 135, 0.35);
 }
-p a:hover, p a:focus-visible,
+p a:hover,
+p a:focus-visible,
 li a:hover,
 li a:focus-visible,
 .prose a:hover,
@@ -233,7 +245,10 @@ a.link:visited {
   border: 1px solid transparent;
   cursor: pointer;
   white-space: nowrap;
-  transition: background var(--duration-base) ease, color var(--duration-base) ease, border-color var(--duration-base) ease;
+  transition:
+    background var(--duration-base) ease,
+    color var(--duration-base) ease,
+    border-color var(--duration-base) ease;
 }
 .btn--primary {
   background: var(--color-red);
@@ -325,7 +340,7 @@ a.link:visited {
   width: 100%;
   height: 100%;
   -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 .page-hero__overlay {
   position: absolute;
@@ -356,10 +371,12 @@ a.link:visited {
   width: auto;
   max-width: 14rem;
   -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   filter: grayscale(0);
   opacity: 1;
-  transition: filter var(--duration-slow) ease, opacity var(--duration-slow) ease;
+  transition:
+    filter var(--duration-slow) ease,
+    opacity var(--duration-slow) ease;
 }
 .sponsor-logo:hover {
   filter: brightness(0.8);
@@ -370,7 +387,9 @@ a.link:visited {
   opacity: 0;
   transform: translateY(1.25rem);
   will-change: transform, opacity;
-  transition: opacity var(--duration-reveal) var(--ease-expo), transform var(--duration-reveal) var(--ease-expo);
+  transition:
+    opacity var(--duration-reveal) var(--ease-expo),
+    transform var(--duration-reveal) var(--ease-expo);
 }
 .reveal.in-view {
   opacity: 1;
@@ -400,4 +419,4 @@ a.link:visited {
 :focus-visible {
   outline: 2px solid var(--color-red);
   outline-offset: 3px;
-}/*# sourceMappingURL=global.css.map */
+} /*# sourceMappingURL=global.css.map */
