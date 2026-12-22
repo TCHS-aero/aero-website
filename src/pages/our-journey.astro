@@ -34,60 +34,91 @@ import heroImg from '../assets/uploads/our-journey/drone.JPG';
 
   <section class="jrn-phases">
     <div class="container">
-      {JOURNEY.map((phase, i) => (
-        <article class:list={['jrn-phase', 'reveal', i % 2 !== 0 && 'jrn-phase--flip']}>
-
-          <!-- Image + video side -->
-          <div class:list={['jrn-phase__media', `jrn-phase__media--${Array.isArray(phase.image) ? phase.image.length : (phase.image ? 1 : 0)}`]}>
-            {!phase.image || (Array.isArray(phase.image) && phase.image.length === 0) ? (
-              <div class="jrn-phase__placeholder" aria-label={phase.alt}>
-                <span>Photo coming soon</span>
+      {JOURNEY.map((phase, i) => {
+        
+        const noPhoto = phase.image === '';
+        const hasImage =
+          !noPhoto &&
+          phase.image != null &&
+          !(Array.isArray(phase.image) && phase.image.length === 0);
+        const hasVideo = Boolean(phase.video);
+        
+        const imageCount = hasImage
+          ? Array.isArray(phase.image) ? phase.image.length : 1
+          : 0;
+      
+        return (
+          <article
+            class:list={[
+              'jrn-phase',
+              'reveal',
+              i % 2 !== 0 && 'jrn-phase--flip',
+              noPhoto && !hasVideo && 'jrn-phase--text-only'
+            ]}
+          >
+            {(!noPhoto || hasVideo) && (
+              <div class:list={['jrn-phase__media', `jrn-phase__media--${imageCount}`]}>
+      
+                {noPhoto ? null : !hasImage ? (
+                  <div class="jrn-phase__placeholder" aria-label={phase.alt}>
+                    <span>Photo coming soon</span>
+                  </div>
+                ) : Array.isArray(phase.image) ? (
+                  phase.image.map((img, idx) => (
+                    <Picture
+                      src={img}
+                      widths={[600, 900]}
+                      formats={['webp', 'png']}
+                      sizes="(max-width: 56rem) 100vw, 45vw"
+                      alt={`${phase.alt}${phase.image.length > 1 ? ` ${idx + 1}` : ''}`}
+                      class="jrn-phase__img"
+                    />
+                  ))
+                ) : (
+                  <Picture
+                    src={phase.image}
+                    widths={[600, 900]}
+                    formats={['webp', 'png']}
+                    sizes="(max-width: 56rem) 100vw, 45vw"
+                    alt={phase.alt}
+                    class="jrn-phase__img"
+                  />
+                )}
+      
+                {hasVideo && (
+                  <video
+                    class="jrn-phase__video"
+                    src={phase.video}
+                    controls
+                    muted
+                    playsinline
+                    preload="metadata"
+                  />
+                )}
               </div>
-            ) : Array.isArray(phase.image) ? (
-              phase.image.map((img, idx) => (
-                <Picture
-                  src={img}
-                  widths={[600, 900]}
-                  formats={['webp', 'png']}
-                  sizes="(max-width: 56rem) 100vw, 45vw"
-                  alt={`${phase.alt}${phase.image.length > 1 ? ` ${idx + 1}` : ''}`}
-                  class="jrn-phase__img"
-                />
-              ))
-            ) : (
-              <Picture
-                src={phase.image}
-                widths={[600, 900]}
-                formats={['webp', 'png']}
-                sizes="(max-width: 56rem) 100vw, 45vw"
-                alt={phase.alt}
-                class="jrn-phase__img"
-              />
             )}
+      
+            <div class="jrn-phase__body">
+              <h3>{phase.title}</h3>
+              <span class="accent-line"></span>
+              {phase.body.map(para => (
+                <p class="body-text">{para}</p>
+              ))}
+            </div>
+          </article>
+        );
+      })}
 
-            {phase.video && (
-              <video
-                class="jrn-phase__video"
-                src={phase.video}
-                controls
-                muted
-                playsinline
-                preload="metadata"
-              />
-            )}
-          </div>
+      <!-- TDR -->
+      <div class="jrn-tdr">
+        <p class="body-text">                                                                                
+          Want to see more of the design process?
+          <a href="https://drive.google.com/file/d/1ahb9fLzHACZlcKnuxrZnAGDCPdWZIBH-/view?usp=sharing" target="_blank">
+            Read our TDR
+          </a>.
+        </p>
+      </div>
 
-          <!-- Text side -->
-          <div class="jrn-phase__body">
-            <h3>{phase.title}</h3>
-            <span class="accent-line"></span>
-            {phase.body.map(para => (
-              <p class="body-text">{para}</p>
-            ))}
-          </div>
-
-        </article>
-      ))}
     </div>
   </section>
 
@@ -243,6 +274,18 @@ import heroImg from '../assets/uploads/our-journey/drone.JPG';
   .jrn-phase__body .accent-line { margin: var(--space-5) 0; }
   .jrn-phase__body .body-text + .body-text { margin-top: var(--space-4); }
 
+  .jrn-phase--text-only .jrn-phase__body {
+    grid-column: 1 / -1;
+    width: 70%;
+    margin-inline: auto;
+    text-align: center;
+  }
+  
+  .jrn-phase--text-only .jrn-phase__body .accent-line {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   /* ── CTA ────────────────────────────────────────────────── */
   .jrn-cta { padding: var(--space-20) 0; }
   .jrn-cta__inner {
@@ -292,4 +335,30 @@ import heroImg from '../assets/uploads/our-journey/drone.JPG';
   @media (prefers-reduced-motion: reduce) {
     .jrn-phase { transition: none; }
   }
+
+  /* ── TDR ─────────────────────────────────────────────── */
+  .jrn-tdr {
+    margin-top: var(--space-6);
+    padding: var(--space-4);
+    text-align: center;
+    background: var(--color-cream);
+    border-radius: 8px;
+  }
+  
+  .jrn-tdr p {
+    margin: 0;
+  }
+  
+  .jrn-tdr a {
+    color: var(--color-charcoal);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+
+  a[target="_blank"]::after {
+    content: "↗";
+    font-size: 0.8em;
+    vertical-align: super;
+  }
+
 </style>
