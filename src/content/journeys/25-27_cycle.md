@@ -2,7 +2,7 @@
 title: "2026–27 Build Cycle"
 excerpt: "How TCHS Aero designed, built, and flight-tested its second ever aircraft — and what the team learned along the way."
 cover: "../../assets/uploads/our-journey/drone.JPG"
-draft: false
+draft: true
 
 phases:
   - title: "Design"
