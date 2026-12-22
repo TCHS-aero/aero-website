@@ -117,9 +117,11 @@ const tdr = JOURNEY.find(phase => phase.TDR)?.TDR;
         <div class="jrn-tdr reveal">
           <p class="body-text">
             Want to see more of the design process?
-            <a href={tdr} target="_blank" rel="noopener noreferrer">
-              Read our TDR
-            </a>.
+            <span class="wrap-together">
+              <a href={tdr} target="_blank" rel="noopener noreferrer">
+                Read our TDR
+              </a>.
+            </span>
           </p>
         </div>
       )}
@@ -334,6 +336,18 @@ const tdr = JOURNEY.find(phase => phase.TDR)?.TDR;
     .jrn-phase__media--5 .jrn-phase__img:nth-child(5) {
       grid-column: auto;
     }
+
+  /* text only left alignment */
+    .jrn-phase--text-only .jrn-phase__body {
+      width: 100%;
+      text-align: left;
+    }
+
+    .jrn-phase--text-only .jrn-phase__body .accent-line {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -341,6 +355,11 @@ const tdr = JOURNEY.find(phase => phase.TDR)?.TDR;
   }
 
   /* ── TDR ─────────────────────────────────────────────── */
+  .jrn-tdr .wrap-together {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
   .jrn-tdr {
     margin-top: var(--space-6);
     padding: var(--space-4);
