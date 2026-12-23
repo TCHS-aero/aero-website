@@ -102,7 +102,7 @@ const currentPath = Astro.url.pathname;
                   class={`mobile-nav__link ${active ? 'mobile-nav__link--active' : ''}`}
                   aria-current={active ? 'page' : undefined}
                 >
-                  {item.text}
+                <span>{item.text}</span>
                 </a>
               </li>
             );
@@ -412,6 +412,27 @@ const currentPath = Astro.url.pathname;
   .desktop-nav__link:hover::after,
   .desktop-nav__link--active::after {
     width: 86%;
+  }
+
+  .mobile-nav__link span {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .mobile-nav__link span::after {
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--color-white);
+    content: '';
+    transition: width var(--duration-base) ease;
+  }
+  
+  .mobile-nav__link:hover span::after,
+  .mobile-nav__link--active span::after {
+    width: 100%;
   }
 
   /* remove the li a underline because we already draw our own */

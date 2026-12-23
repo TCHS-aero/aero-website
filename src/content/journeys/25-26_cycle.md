@@ -1,17 +1,17 @@
 ---
 title: "2025–26 Build Cycle | Orea"
 excerpt: "How TCHS Aero designed, built, and flight-tested its aircraft—and what the team learned along the way."
-cover: "../../assets/uploads/our-journey/drone.JPG"
+cover: "../../assets/uploads/our-journey/25-26/drone.JPG"
 draft: false
 tdr: "https://drive.google.com/file/d/1ahb9fLzHACZlcKnuxrZnAGDCPdWZIBH-/view?usp=sharing"
 
 phases:
   - title: "Design"
     images:
-      - "../../assets/uploads/our-journey/drone mechanism.png"
-      - "../../assets/uploads/our-journey/3d modle drone.png"
-      - "../../assets/uploads/our-journey/designing.jpg"
-      - "../../assets/uploads/our-journey/bracket-cad.png"
+      - "../../assets/uploads/our-journey/25-26/drone mechanism.png"
+      - "../../assets/uploads/our-journey/25-26/3d modle drone.png"
+      - "../../assets/uploads/our-journey/25-26/designing.jpg"
+      - "../../assets/uploads/our-journey/25-26/bracket-cad.png"
     photosComingSoon: false
     alt: "Team members gathered around CAD models during the design phase"
     body:
@@ -20,12 +20,12 @@ phases:
 
   - title: "Build 1"
     images:
-      - "../../assets/uploads/our-journey/build 1/3d print cad.JPG"
-      - "../../assets/uploads/our-journey/build 1/battery holder.JPG"
-      - "../../assets/uploads/our-journey/build 1/motor holder.JPG"
-      - "../../assets/uploads/our-journey/build 1/wiring.JPG"
-      - "../../assets/uploads/our-journey/build 1/soldering.JPG"
-      - "../../assets/uploads/our-journey/build 1/wiring_2.JPG"
+      - "../../assets/uploads/our-journey/25-26/build 1/3d print cad.JPG"
+      - "../../assets/uploads/our-journey/25-26/build 1/battery holder.JPG"
+      - "../../assets/uploads/our-journey/25-26/build 1/motor holder.JPG"
+      - "../../assets/uploads/our-journey/25-26/build 1/wiring.JPG"
+      - "../../assets/uploads/our-journey/25-26/build 1/soldering.JPG"
+      - "../../assets/uploads/our-journey/25-26/build 1/wiring_2.JPG"
     photosComingSoon: false
     alt: "Student soldering the electronics harness for the first prototype"
     body:
@@ -34,10 +34,10 @@ phases:
 
   - title: "Build 2"
     images:
-      - "../../assets/uploads/our-journey/build 2/battery-pack.JPG"
-      - "../../assets/uploads/our-journey/build 2/drone-assembleStage.JPG"
-      - "../../assets/uploads/our-journey/build 2/motor-assemble.JPG"
-      - "../../assets/uploads/our-journey/build 2/motor_assembled.JPG"
+      - "../../assets/uploads/our-journey/25-26/build 2/battery-pack.JPG"
+      - "../../assets/uploads/our-journey/25-26/build 2/drone-assembleStage.JPG"
+      - "../../assets/uploads/our-journey/25-26/build 2/motor-assemble.JPG"
+      - "../../assets/uploads/our-journey/25-26/build 2/motor_assembled.JPG"
     photosComingSoon: false
     alt: "Team members assembling the drone and its components"
     body:
@@ -46,9 +46,9 @@ phases:
 
   - title: "Flight Testing"
     images:
-      - "../../assets/uploads/our-journey/test-laps.png"
-      - "../../assets/uploads/our-journey/test_ppl.JPG"
-      - "../../assets/uploads/our-journey/test.JPG"
+      - "../../assets/uploads/our-journey/25-26/test-laps.png"
+      - "../../assets/uploads/our-journey/25-26/test_ppl.JPG"
+      - "../../assets/uploads/our-journey/25-26/test.JPG"
     photosComingSoon: false
     video: "/uploads/flight_test_video.mp4"
     alt: "The team conducting a drone flight test"
